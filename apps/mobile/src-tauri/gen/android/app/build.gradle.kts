@@ -18,7 +18,8 @@ android {
     compileSdk = 37
     namespace = "app.swiftget.mobile"
     defaultConfig {
-        manifestPlaceholders["usesCleartextTraffic"] = "false"
+        // The built-in browser also opens plain http pages.
+        manifestPlaceholders["usesCleartextTraffic"] = "true"
         applicationId = "app.swiftget.mobile"
         minSdk = 29
         targetSdk = 37
@@ -27,7 +28,6 @@ android {
     }
     buildTypes {
         getByName("debug") {
-            manifestPlaceholders["usesCleartextTraffic"] = "true"
             isDebuggable = true
             isJniDebuggable = true
             isMinifyEnabled = false

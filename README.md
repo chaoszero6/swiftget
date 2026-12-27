@@ -62,8 +62,10 @@ DRM-protected video (Netflix, Prime Video and similar) cannot be downloaded.
 
 ## Android 10 or newer
 
-1. Build a test APK: `apps/mobile/build-apk.sh`. It is written to
-   `apps/mobile/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk`.
+1. Download the APK from [Releases](https://github.com/chaoszero6/swiftget/releases), or build one:
+   - Release: `apps/mobile/build-apk.sh aarch64 release`, then `apps/mobile/sign-apk.sh <key folder> <new APK>`.
+   - Test: `apps/mobile/build-apk.sh`. It is written to
+     `apps/mobile/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk`.
 2. Copy it to the phone, open it, and allow installing from that app when asked.
 3. In any browser, share a link to SwiftGet to download it.
 4. To send links to the computer, open **Phones** in the desktop app, then on the phone

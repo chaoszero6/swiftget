@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; --accent: light-dark(#0b6b57, #4fc3a5); font: 14px/1.45 system-ui, sans-serif; }
+body { margin: 24px auto; max-width: 860px; padding: 0 16px; }
+body.popup { width: 250px; margin: 14px 0; }
+h1 { font-size: 17px; margin: 0 0 10px; }
+.muted, small { opacity: 0.7; }
+.bar { display: flex; gap: 8px; }
+.bar input { flex: 1; }
+input, button { font: inherit; padding: 6px 10px; }
+.primary { background: var(--accent); color: light-dark(#fff, #0d1f1a); border: 0; border-radius: 5px; }
+ul { list-style: none; padding: 0; }
+li { padding: 6px 0; border-bottom: 1px solid light-dark(#ddd, #3a3a3a); overflow-wrap: anywhere; }
+li small { display: block; margin-left: 24px; }
+li input { margin-right: 8px; }

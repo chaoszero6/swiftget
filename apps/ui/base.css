@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#edf1f0, #0f1615);
+  --panel: light-dark(#ffffff, #18211f);
+  --raised: light-dark(#f5f8f7, #202b29);
+  --line: light-dark(#d8e0de, #2a3734);
+  --text: light-dark(#12201d, #e8f0ee);
+  --muted: light-dark(#566662, #93a5a0);
+  --accent: light-dark(#007a5e, #3fd6a8);
+  --accent-soft: light-dark(#d5efe6, #17392f);
+  --on-accent: light-dark(#ffffff, #05211a);
+  --danger: light-dark(#b3261e, #ff9a8d);
+  --warn: light-dark(#a86400, #f0b455);
+  --track: light-dark(#dde5e3, #2a3734);
+  font-family: "Figtree Variable", system-ui, sans-serif;
+}
+/* The build tool rewrites light-dark(), so the choice has to be made in this file, not from a script. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.file { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 11px; font-size: 18px; color: var(--tint); background: color-mix(in srgb, var(--tint) 15%, transparent); }
+.video { --tint: light-dark(#c8402f, #ff8f7d); }
+.music { --tint: light-dark(#8a3fb0, #d79bf5); }
+.pictures { --tint: light-dark(#b0387a, #ff9ccb); }
+.documents { --tint: light-dark(#1f63c4, #86b6ff); }
+.compressed { --tint: light-dark(#9a6200, #f2bd62); }
+.programs { --tint: light-dark(#007a5e, #3fd6a8); }
+.other { --tint: light-dark(#566662, #a5b5b1); }
+
+.bar { position: relative; height: 8px; }
+.part { position: absolute; inset-block: 0; padding-right: 2px; }
+.part::before { content: ""; position: absolute; inset: 0 2px 0 0; border-radius: 3px; background: var(--track); }
+.part i { position: relative; display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--fill, var(--accent)); transition: width 0.5s linear; }
+.bar.paused, .bar.queued { --fill: var(--muted); }
+.bar.failed { --fill: var(--danger); }
+.bar.unknown { overflow: hidden; border-radius: 3px; background: var(--track); }
+.bar.unknown::after { content: ""; position: absolute; inset-block: 0; width: 30%; border-radius: 3px; background: var(--accent); animation: slide 1.3s ease-in-out infinite alternate; }
+@keyframes slide { from { left: 0; } to { left: 70%; } }
+@media (prefers-reduced-motion: reduce) { .part i { transition: none; } .bar.unknown::after { animation: none; } }

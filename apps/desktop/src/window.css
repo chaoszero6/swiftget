@@ -1,0 +1,56 @@
+/* The window of one download, laid out like the classic download managers. */
+.download {
+  --face: light-dark(#f0f0f0, #1b2221);
+  --sheet: light-dark(#ffffff, #232c2a);
+  --edge: light-dark(#b9bfbe, #44524f);
+  --green: light-dark(#06b025, #22b83c);
+  --blue: light-dark(#1f4fd0, #6f9bff);
+  --rows: light-dark(#c3b8c3, #3a3340);
+  display: flex; flex-direction: column; height: 100vh; padding: 10px 14px 14px;
+  background: var(--face); font: 13px/1.5 system-ui, "Segoe UI", sans-serif; user-select: none; cursor: default;
+}
+.download [role="tablist"] { display: flex; padding-left: 2px; }
+.download [role="tab"] { position: relative; margin-right: -1px; padding: 4px 12px; border: 1px solid var(--edge); border-bottom: 0; background: color-mix(in srgb, var(--face) 90%, var(--text)); }
+.download [aria-selected="true"] { z-index: 1; margin: -2px -1px -1px 0; padding: 6px 12px 5px; background: var(--sheet); }
+.download section { height: 186px; padding: 10px 14px; border: 1px solid var(--edge); background: var(--sheet); overflow: auto; }
+.download .address { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.download dl { display: grid; grid-template-columns: 130px 1fr; gap: 0; margin: 2px 0 0; }
+.download dt { color: inherit; font-size: inherit; }
+.download dd { margin: 0; font-weight: 400; }
+.download .gap { height: auto; margin-top: 7px; }
+.download .state { color: var(--blue); }
+.download .state.failed { color: var(--danger); }
+.download .check { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.download input { accent-color: var(--green); }
+.download .inline { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; }
+.download input[type="number"] { width: 90px; margin: 0 4px; padding: 3px 6px; border: 1px solid var(--edge); background: var(--sheet); }
+.download .note { color: var(--muted); }
+
+.download .total { flex: none; height: 16px; margin: 12px 0; border: 1px solid var(--edge); background: light-dark(#e6e6e6, #121817); overflow: hidden; }
+.download .total i { display: block; height: 100%; background: var(--green); transition: width 0.4s linear; }
+.download .total.paused i { background: light-dark(#d9a400, #d8ae3a); }
+.download .total.failed i { background: var(--danger); }
+.download .total.unknown i { width: 30% !important; animation: across 1.4s ease-in-out infinite alternate; }
+@keyframes across { from { transform: translateX(0); } to { transform: translateX(233%); } }
+
+.download .buttons { display: flex; gap: 10px; }
+.download .buttons span { flex: 1; }
+.download button:not([role="tab"]) { min-width: 84px; padding: 3px 12px; border: 1px solid var(--edge); background: light-dark(#e1e1e1, #2f3a38); }
+.download button:not([role="tab"]):hover { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--face)); }
+.download button.wide { min-width: 138px; }
+
+.download .caption { margin: 8px 0 3px; text-align: center; }
+.download .map { position: relative; flex: none; height: 15px; border: 1px solid var(--edge); background: linear-gradient(light-dark(#fff, #1a2140), light-dark(#d5daf2, #232c55)); overflow: hidden; }
+.download .map span { position: absolute; inset-block: 0; background: linear-gradient(#1b3fae, #5c9cf0 50%, #1b3fae); }
+/* Where each connection is working right now. */
+.download .map .live { border-right: 1px solid #e02020; min-width: 1px; }
+.download .lines { flex: 1; min-height: 60px; max-height: none; margin-top: 8px; border: 1px solid var(--edge); border-radius: 0; background: var(--sheet); overflow-y: auto; }
+.download table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.download th { text-align: left; }
+.download th { padding: 3px 12px; background: var(--sheet); color: inherit; font-size: inherit; font-weight: 400; border-right: 1px solid var(--line); }
+.download td { padding: 1px 12px; color: inherit; background: var(--rows); }
+.download tbody tr + tr { border: 0; }
+.download td:first-child, .download th:first-child { width: 44px; color: inherit; }
+.download td:nth-child(2), .download th:nth-child(2) { width: 120px; }
+.download .lines p { padding: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .download .total i { transition: none; animation: none !important; } }

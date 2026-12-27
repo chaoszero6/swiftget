@@ -1,0 +1,40 @@
+[package]
+name = "swiftget-desktop"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+arboard = { version = "3.6", default-features = false, features = ["wayland-data-control"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+getrandom = "0.4"
+if-addrs = "0.15"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+reqwest = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+swiftget-bridge = { path = "../../../crates/bridge" }
+swiftget-grabber = { path = "../../../crates/grabber" }
+swiftget-share = { path = "../../../crates/share" }
+swiftget-engine = { path = "../../../crates/engine" }
+sha2 = "0.10"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+tokio = { version = "1", features = ["sync", "time", "process"] }
+tokio-util = "0.7"
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3.6", features = ["windows-native"] }
+windows-sys = { version = "0.61", features = ["Win32_System_DataExchange"] }
+
+[target.'cfg(all(unix, not(target_os = "android")))'.dependencies]
+keyring = { version = "3.6", features = ["sync-secret-service", "crypto-rust", "vendored"] }
+
+[features]
+# Shows the built interface instead of looking for the development server.
+custom-protocol = ["tauri/custom-protocol"]

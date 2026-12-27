@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["crates/engine", "crates/bridge", "crates/share", "crates/grabber", "apps/desktop/src-tauri", "apps/mobile/src-tauri"]
+default-members = ["crates/engine", "crates/bridge", "crates/share", "crates/grabber"]

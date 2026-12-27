@@ -78,3 +78,8 @@ DRM-protected video (Netflix, Prime Video and similar) cannot be downloaded.
 - `apps/desktop`, `apps/mobile`: the apps. `apps/ui`: what they share. `extension`: the plugin.
 - Tests: `cargo test`, `node --test extension/rules.test.mjs`, and `tests/e2e/run.sh <results folder>`
   after `docker/build-desktop.sh`. The images come from `docker/*.Dockerfile`.
+
+## License
+
+SwiftGet is under the [MIT License](LICENSE). The desktop installers also include yt-dlp, FFmpeg and Deno, which
+keep their own licenses: see `NOTICE.txt` in the installed `tools` folder.
